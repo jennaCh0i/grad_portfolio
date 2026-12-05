@@ -114,7 +114,7 @@ def card(c, i):
     title = esc(c["title"]) + (' <span class="card__ext" aria-hidden="true">↗</span>' if c.get("ext") else "")
     meta = " <span>·</span> ".join(esc(x) for x in (c.get("kind"), c.get("year")) if x)
     inner = (f'<div class="card__media card__media--{shape}">{m}</div>'
-             f'<p class="card__meta">{meta}</p><p class="card__title">{title}</p>')
+             f'<div class="card__cap"><p class="card__title">{title}</p><p class="card__meta">{meta}</p></div>')
     cls = "card" + (" card--soon" if c.get("soon") else "")
     if c.get("href"):
         tgt = ' target="_blank" rel="noopener"' if c.get("ext") else ""
@@ -163,10 +163,10 @@ def reels():
     items = []
     if SITE.get("reel"):
         items.append(f'    <figure class="reel reel--main">{asset("", "vimeo:" + SITE["reel"])}'
-                     f'<figcaption><span class="card__meta">Showreel</span><span class="card__title">{esc(SITE["name"])} — Motion Reel</span></figcaption></figure>')
+                     f'<figcaption class="card__cap"><span class="card__title">{esc(SITE["name"])} — Motion Reel</span><span class="card__meta">Showreel</span></figcaption></figure>')
     for r in REELS:
         items.append(f'    <figure class="reel">{player(r["src"])}'
-                     f'<figcaption><span class="card__meta">{esc(r["meta"])}</span><span class="card__title">{esc(r["title"])}</span></figcaption></figure>')
+                     f'<figcaption class="card__cap"><span class="card__title">{esc(r["title"])}</span><span class="card__meta">{esc(r["meta"])}</span></figcaption></figure>')
     return head(f'Reels — {SITE["name"]}', "Motion work by " + SITE["name"], "reels") + nav("reels") + f'''  <header class="corner">{CLOCK}</header>
 
   <main class="reels-list" aria-label="Reels">
