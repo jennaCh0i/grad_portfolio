@@ -122,7 +122,7 @@ def card(c, i):
 
 
 def at_line(label, role, org):
-    lead = f'<span class="muted">{esc(label)}</span> ' if label else '<span class="muted at__pad"></span>'
+    lead = f'<span class="muted">{esc(label)}</span> ' if label else '<span class="muted at__pad"></span> '
     return f'<p>{lead}{esc(role)} <span class="muted">@</span> <span class="accent">{esc(org)}</span></p>'
 
 

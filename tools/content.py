@@ -37,7 +37,7 @@ SITE = {
 # Reels page — motion pieces under the main reel. "vimeo:<id>" or a path to an .mp4
 REELS = [
     {"title": "Hermès — Vivlio book holder", "meta": "Motion · 2025", "src": "vimeo:1107782299"},
-    {"title": "WIRED logo reveal", "kind": "Motion", "meta": "3D Motion · 2024", "src": "vimeo:1032615423"},
+    {"title": "WIRED logo reveal", "meta": "3D Motion · 2024", "src": "vimeo:1032615423"},
     {"title": "Hermès — Storytelling", "meta": "2D/3D Motion · 2025", "src": "vimeo:1016915690"},
     {"title": "Camper Twin Campaign", "kind": "Campaign", "meta": "Campaign · 2025", "src": "/assets/projects/camper/v06.mp4"},
 ]
@@ -48,7 +48,7 @@ CARDS = [
      "desc": "An AI ordering experience for Sweetgreen that turns one word into a starting bowl.", "tags": "uiux motion"},
     {"title": "Hermès Sponsored Project", "kind": "Sponsored", "year": "2025", "href": "/hermes", "img": "hermes.webp", "shape": "tall", "pos": "center top",
      "desc": "A pocket-sized escape — packaging, illustration and motion for the Vivlio book holder.", "tags": "identity motion"},
-    {"title": "WIRED logo reveal", "year": "2024", "href": "/wired", "img": "wired.webp", "hover_video": "/assets/work/wired.mp4", "shape": "wide",
+    {"title": "WIRED logo reveal", "kind": "Motion", "year": "2024", "href": "/wired", "img": "wired.webp", "hover_video": "/assets/work/wired.mp4", "shape": "wide",
      "desc": "A 3D logo reveal built from soft-body materials in Cinema 4D.", "tags": "motion identity"},
     {"title": "Camper Twin Campaign", "year": "2025", "href": "/camper", "img": "camper.webp", "hover_video": "/assets/projects/camper/v06.mp4", "shape": "video",
      "desc": "A motion campaign about twins — different in detail, made to be side by side.", "tags": "motion"},
