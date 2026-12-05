@@ -4,6 +4,10 @@
    centered article column (project, About, Fun pages).
    Grid: 24 columns, 24px margins, 20px gutters. Sidebar = columns 1–6.
    ------------------------------------------------------------------ */
+/* Saans — headlines */
+@font-face { font-family: "Saans"; src: url("/assets/fonts/Saans-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Saans"; src: url("/assets/fonts/Saans-Medium.woff2") format("woff2"); font-weight: 500; font-style: normal; font-display: swap; }
+
 :root {
   --bg: #f7f7f7;
   --ink: #333333;
@@ -19,7 +23,7 @@
   --main-x: calc(var(--margin) + var(--side-w) + var(--gutter));
 
   --sans: "Fustat", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --display: "Saans", "Fustat", system-ui, -apple-system, sans-serif;
   --small: 13px;
 }
 
@@ -123,12 +127,13 @@ h1, h2 { margin: 0; font-weight: 400; }
 /* Big statement across the top */
 .intro__head {
   grid-area: head;
-  max-width: 21em;
-  font-size: clamp(30px, 3.6vw, 56px);
-  line-height: 1.08;
-  letter-spacing: -0.028em;
+  max-width: 22em;
+  font-family: var(--display);
+  font-size: clamp(24px, 2.5vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
   font-weight: 500;
-  color: #4a4a4a;
+  color: #b8b8b8;
   text-wrap: pretty;
 }
 .intro__at {
@@ -278,17 +283,18 @@ h1, h2 { margin: 0; font-weight: 400; }
 .art__title {
   margin-top: 72px;
   max-width: 600px;
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: 30px;
-  line-height: 1.25;
-  letter-spacing: -0.2px;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
 }
 .art__h2 {
-  font-family: var(--serif);
-  font-weight: 300;
-  font-size: 21px;
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 19px;
   line-height: 1.3;
+  letter-spacing: -0.01em;
 }
 
 .two {
@@ -374,7 +380,7 @@ h1, h2 { margin: 0; font-weight: 400; }
 @media (max-width: 900px) {
   :root { --margin: 20px; }
   .intro { grid-template-columns: 1fr; grid-template-areas: "head" "at" "links"; padding-top: 88px; }
-  .intro__head { font-size: 28px; line-height: 1.12; }
+  .intro__head { font-size: 24px; }
   .intro__links { flex-direction: row; align-items: center; gap: 16px; margin-top: 16px; }
 }
 
