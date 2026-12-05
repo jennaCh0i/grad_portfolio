@@ -63,7 +63,7 @@ CARDS = [
      "desc": "A motion campaign about twins — different in detail, made to be side by side.", "tags": "motion"},
     {"title": "More than hello, Memrise", "kind": "Concept", "year": "Soon", "img": "memrise.webp", "shape": "tall", "soon": True,
      "desc": "Branding and UI for a language-learning app.", "tags": "identity uiux"},
-    {"title": "Cueue", "kind": "Concept", "year": "Soon", "fill": "#579bfe", "shape": "wide", "soon": True,
+    {"title": "Cueue", "kind": "Concept", "year": "Soon", "img": "cueue.webp", "shape": "wide",
      "desc": "A product for freelancers.", "tags": "uiux"},
     {"title": "Design OS", "kind": "Concept", "year": "Soon", "fill": "#e3e3e3", "shape": "wide", "soon": True,
      "desc": "A product for designers’ workflow.", "tags": "uiux"},
