@@ -107,8 +107,8 @@ h1, h2 { margin: 0; font-weight: 400; }
   width: var(--w);
   padding: 5px 0;
   text-align: center;
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  font-size: var(--small);
+  letter-spacing: normal;
   white-space: nowrap;
   color: #6f6f6f;
   transition: color 0.2s ease;
@@ -156,8 +156,8 @@ h1, h2 { margin: 0; font-weight: 400; }
 .sub__item {
   position: relative;
   padding: 5px 12px;
-  font-size: 12px;
-  letter-spacing: 0.02em;
+  font-size: var(--small);
+  letter-spacing: normal;
   white-space: nowrap;
   color: #8a8a8a;
   transition: color 0.2s ease;
