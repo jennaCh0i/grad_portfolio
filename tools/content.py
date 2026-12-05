@@ -61,10 +61,10 @@ CARDS = [
      "desc": "3D motion for the Bee Hive project.", "tags": "motion"},
     {"title": "Camper Twin Campaign", "kind": "Campaign", "year": "2025", "href": "/camper", "img": "camper.webp", "hover_video": "/assets/projects/camper/v06.mp4", "shape": "video",
      "desc": "A motion campaign about twins — different in detail, made to be side by side.", "tags": "motion"},
-    {"title": "Petersen Automotive Museum", "kind": "Identity", "year": "", "href": "/petersen", "img": "petersen.webp", "shape": "wide",
-     "desc": "A rebrand built around momentum and the museum’s new gear shift.", "tags": "identity motion"},
     {"title": "MIT LIST: All Life Alive", "kind": "Identity", "year": "2024", "href": "/all-life-alive", "img": "mit.webp", "shape": "wide",
      "desc": "Wayfinding, exhibition space and catalogue for a bioart exhibition.", "tags": "identity"},
+    {"title": "Petersen Automotive Museum", "kind": "Identity", "year": "", "href": "/petersen", "img": "petersen.webp", "shape": "wide",
+     "desc": "A rebrand built around momentum and the museum’s new gear shift.", "tags": "identity motion"},
     {"title": "Design OS", "kind": "Concept", "year": "Soon", "fill": "#e3e3e3", "shape": "wide", "soon": True,
      "desc": "A product for designers’ workflow.", "tags": "uiux"},
 ]
