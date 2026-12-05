@@ -193,10 +193,11 @@ h1, h2 { margin: 0; font-weight: 400; }
 }
 /* Big statement across the top */
 .intro__head {
+  max-width: 21em;
   font-family: var(--display);
-  /* Figma: Saans Medium 35 / 32, tracking -3% (35px from ~1440px wide; scales down below) */
-  font-size: clamp(24px, 2.43vw, 35px);
-  line-height: 0.914;
+  /* Saans Medium 33 / 32, tracking -3% (33px from ~1440px wide; scales down below) */
+  font-size: clamp(23px, 2.29vw, 33px);
+  line-height: 0.97;
   letter-spacing: -0.03em;
   font-weight: 500;
   color: #b8b8b8;
@@ -447,8 +448,7 @@ h1, h2 { margin: 0; font-weight: 400; }
 @media (max-width: 900px) {
   :root { --margin: 20px; }
   .intro { grid-template-columns: 1fr; padding-top: 88px; }
-  .intro__head { font-size: 24px; }
-  .intro__head br { display: none; }
+  .intro__head { font-size: 23px; }
   .intro__at { margin-top: 28px; }
 }
 
