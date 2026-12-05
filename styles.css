@@ -138,9 +138,7 @@ h1, h2 { margin: 0; font-weight: 400; }
 }
 .intro__at {
   grid-area: at;
-  margin-top: 44px;
-  padding-top: 12px;
-  border-top: 1px solid var(--rule);
+  margin-top: 40px;
   width: min(360px, 100%);
 }
 .intro__at p { line-height: 1.6; }
