@@ -193,7 +193,7 @@ h1, h2 { margin: 0; font-weight: 400; }
 }
 /* Big statement across the top */
 .intro__head {
-  max-width: 22em;
+  max-width: 21em;
   font-family: var(--display);
   /* Figma: Saans Medium 35 / 32, tracking -3% (35px from ~1440px wide; scales down below) */
   font-size: clamp(24px, 2.43vw, 35px);
