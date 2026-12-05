@@ -129,9 +129,6 @@ def at_line(label, role, org):
 
 def home():
     cols = [[card(c, i) for i, c in enumerate(CARDS) if i % 3 == k] for k in range(3)]
-    links = "\n".join(
-        f'      <a class="intro__link" href="#" data-link="{k}"{"" if k == "email" else " target=\"_blank\" rel=\"noopener\""}>{label}</a>'
-        for k, label in [("resume", "Résumé"), ("linkedin", "LinkedIn"), ("email", "Email")])
     at = "".join(at_line(*x) for x in SITE["prev"]) + at_line(*SITE["studying"])
     grid = "\n".join(f'    <div class="work__col">\n{chr(10).join(col)}\n    </div>' for col in cols)
     return head(f'{SITE["name"]} — Interaction Designer', SITE["bio"], "home") + nav("work") + f'''  <header class="corner">{CLOCK}</header>

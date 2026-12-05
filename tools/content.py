@@ -43,14 +43,14 @@ REELS = [
 
 # Home grid, in order. side = which column; shape = tall | wide
 CARDS = [
-    {"title": "Sweetie AI", "kind": "Case Study", "year": "2026", "href": "/sweetie", "img": "sweetie.webp", "shape": "wide",
-     "desc": "An AI ordering experience for Sweetgreen that turns one word into a starting bowl.", "tags": "uiux motion"},
+    {"title": "Apple Internship", "kind": "Internship", "year": "2026", "href": "https://www.apple.com/macbook-pro/proled-xdr-display/", "ext": True, "img": "apple-loop.webp", "hover_video": "/assets/work/apple.mp4", "shape": "video",
+     "desc": "Marcom design internship.", "tags": "motion internship"},
     {"title": "Hermès Sponsored Project", "kind": "Sponsored", "year": "2025", "href": "/hermes", "img": "hermes.webp", "shape": "tall", "pos": "center top",
      "desc": "A pocket-sized escape — packaging, illustration and motion for the Vivlio book holder.", "tags": "identity motion"},
     {"title": "WIRED logo reveal", "kind": "Motion", "year": "2024", "href": "/wired", "img": "wired.webp", "hover_video": "/assets/work/wired.mp4", "shape": "wide",
      "desc": "A 3D logo reveal built from soft-body materials in Cinema 4D.", "tags": "motion identity"},
-    {"title": "Apple Internship", "kind": "Internship", "year": "2026", "href": "https://www.apple.com/macbook-pro/proled-xdr-display/", "ext": True, "img": "apple-loop.webp", "hover_video": "/assets/work/apple.mp4", "shape": "video",
-     "desc": "Marcom design internship.", "tags": "motion internship"},
+    {"title": "Sweetie AI", "kind": "Case Study", "year": "2026", "href": "/sweetie", "img": "sweetie.webp", "shape": "wide",
+     "desc": "An AI ordering experience for Sweetgreen that turns one word into a starting bowl.", "tags": "uiux motion"},
     {"title": "MIT LIST: All Life Alive", "kind": "Identity", "year": "2024", "href": "/all-life-alive", "img": "mit.webp", "shape": "wide",
      "desc": "Wayfinding, exhibition space and catalogue for a bioart exhibition.", "tags": "identity"},
     {"title": "Petersen Automotive Museum", "kind": "Identity", "year": "", "href": "/petersen", "img": "petersen.webp", "shape": "wide",
