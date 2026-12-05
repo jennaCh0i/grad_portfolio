@@ -367,6 +367,10 @@ h1, h2 { margin: 0; font-weight: 400; }
 /* ------------------------------------------------------------------
    Tablet / mobile
    ------------------------------------------------------------------ */
+@media (max-width: 1000px) {
+  .corner { display: none; }
+}
+
 @media (max-width: 900px) {
   :root { --margin: 20px; }
   .intro { grid-template-columns: 1fr; grid-template-areas: "head" "at" "links"; padding-top: 88px; }
