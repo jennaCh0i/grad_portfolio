@@ -54,10 +54,12 @@ if (seg) {
   window.addEventListener("pageshow", (e) => { if (e.persisted) seg.style.setProperty("--i", here); });
 }
 
-// Work grid (home): deal the cards into 3 / 2 columns, each card to the shortest column
+// Work grid (home): deal the visible cards into 3 / 2 columns, each card to the shortest column
 const work = document.querySelector(".work");
 const cards = [...document.querySelectorAll(".card[data-tags]")];
 const ordered = [...cards].sort((a, b) => a.style.getPropertyValue("--order") - b.style.getPropertyValue("--order"));
+const parking = document.createElement("div");
+parking.hidden = true;
 
 function relayout() {
   if (!work) return;
@@ -72,16 +74,117 @@ function relayout() {
   });
   const heights = new Array(n).fill(0);
   ordered.forEach((card) => {
+    if (card.hidden) { parking.append(card); return; }
     const i = heights.indexOf(Math.min(...heights));
     columns[i].append(card);
     heights[i] += card.getBoundingClientRect().height || 1;
   });
 }
 if (work) {
+  work.after(parking);
   relayout();
   let t;
   window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(relayout, 150); });
 }
+
+// Work filters — they live in the nav and slide out when you hover "Work".
+// On the home page they filter in place (cards glide to their new spots);
+// elsewhere they're links to /?f=<filter>.
+const navwrap = document.querySelector(".navwrap");
+const sub = document.querySelector(".sub");
+const subThumb = document.querySelector(".sub__thumb");
+const subItems = [...document.querySelectorAll(".sub__item")];
+const workTab = document.querySelector('[data-tab="work"]');
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let filter = "all";
+
+function placeThumb(instant) {
+  const on = subItems.find((x) => x.dataset.filter === filter);
+  if (!on || !sub) return;
+  if (instant) sub.classList.add("no-anim");
+  sub.style.setProperty("--tx", on.offsetLeft + "px");
+  sub.style.setProperty("--tw", on.offsetWidth + "px");
+  if (instant) { sub.offsetWidth; sub.classList.remove("no-anim"); }
+}
+subItems.forEach((x, n) => x.style.setProperty("--n", n));
+
+let closeT;
+let openedAt = 0;
+const open = () => { clearTimeout(closeT); if (!navwrap.classList.contains("is-open")) openedAt = Date.now(); navwrap.classList.add("is-open"); };
+const close = (now) => {
+  clearTimeout(closeT);
+  if (work && filter !== "all") return; // keep it showing while a filter is on
+  closeT = setTimeout(() => navwrap.classList.remove("is-open"), now ? 0 : 160);
+};
+if (navwrap && workTab) {
+  placeThumb(true);
+  workTab.addEventListener("mouseenter", open);
+  sub.addEventListener("mouseenter", open);
+  navwrap.addEventListener("mouseleave", () => close());
+  navwrap.addEventListener("focusin", (e) => { if (e.target === workTab || sub.contains(e.target)) open(); });
+  navwrap.addEventListener("focusout", (e) => { if (!navwrap.contains(e.relatedTarget)) close(); });
+  // other tabs close it straight away
+  navwrap.querySelectorAll(".seg__item:not([data-tab])").forEach((t) => t.addEventListener("mouseenter", () => close(true)));
+  // touch / click on "Work" while on the home page: toggle the filters instead of reloading
+  if (work) {
+    workTab.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const justOpened = Date.now() - openedAt < 400; // a tap also fires mouseenter
+      navwrap.classList.contains("is-open") && filter === "all" && !justOpened ? close(true) : open();
+    }, true);
+  }
+}
+
+const matches = (card, f) => f === "all" || card.dataset.tags.split(" ").includes(f);
+
+function setFilter(f, animate) {
+  filter = f;
+  subItems.forEach((x) => x.classList.toggle("is-on", x.dataset.filter === f));
+  placeThumb(!animate);
+  try { history.replaceState(null, "", f === "all" ? "/" : "/?f=" + f); } catch (e) {}
+  if (!work) return;
+  const leaving = ordered.filter((c) => !c.hidden && !matches(c, f));
+  const arriving = ordered.filter((c) => c.hidden && matches(c, f));
+  const apply = () => {
+    // FLIP: remember where cards were, re-deal, then glide them from old spot to new
+    const before = new Map(ordered.filter((c) => !c.hidden).map((c) => [c, c.getBoundingClientRect()]));
+    leaving.forEach((c) => { c.hidden = true; c.classList.remove("is-leaving"); });
+    arriving.forEach((c) => { c.hidden = false; c.classList.remove("is-arriving"); c.offsetWidth; c.classList.add("is-arriving"); });
+    relayout();
+    if (!animate) return;
+    before.forEach((r, c) => {
+      if (c.hidden) return;
+      const n = c.getBoundingClientRect();
+      const dx = r.left - n.left, dy = r.top - n.top;
+      if (!dx && !dy) return;
+      c.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }],
+        { duration: 520, easing: "cubic-bezier(0.3, 0.75, 0.2, 1)" });
+    });
+  };
+  if (animate && leaving.length && !reduceMotion) {
+    leaving.forEach((c) => c.classList.add("is-leaving"));
+    setTimeout(apply, 180);
+  } else apply();
+  if (f === "all") close();
+}
+
+subItems.forEach((x) => x.addEventListener("click", (e) => {
+  if (!work) return; // not on home: follow the link to /?f=...
+  e.preventDefault();
+  if (x.dataset.filter !== filter) setFilter(x.dataset.filter, !reduceMotion);
+}));
+
+// arriving with ?f=motion
+if (work) {
+  const f = new URLSearchParams(location.search).get("f");
+  if (f && subItems.some((x) => x.dataset.filter === f)) {
+    setFilter(f, false);
+    open();
+  }
+}
+window.addEventListener("resize", () => placeThumb(true));
+document.fonts && document.fonts.ready.then(() => placeThumb(true));
 
 // Home + Reels: card videos play on their own while they're on screen
 if ("IntersectionObserver" in window) {

@@ -7,7 +7,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import ABOUT, CARDS, PROJECTS, REELS, SITE  # noqa: E402
+from content import ABOUT, CARDS, FILTERS, PROJECTS, REELS, SITE  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -60,10 +60,20 @@ def nav(active):
     i = [k for k, _, _ in TABS].index(active)
     items = "".join(
         f'<a class="seg__item{" is-here" if k == active else ""}" href="{href}" data-i="{n}"'
+        f'{" data-tab=\"work\"" if k == "work" else ""}'
         f'{" aria-current=\"page\"" if k == active else ""}>{esc(label)}</a>'
         for n, (k, label, href) in enumerate(TABS))
-    return (f'  <nav class="seg" aria-label="Main" style="--i:{i}" data-i="{i}">'
-            f'<span class="seg__thumb" aria-hidden="true"></span>{items}</nav>\n')
+    # Work filters: slide out under the nav when you hover "Work"
+    count = lambda f: sum(1 for c in CARDS if f == "all" or f in c["tags"].split())
+    filters = "".join(
+        f'<a class="sub__item{" is-on" if f == "all" else ""}" href="/{"" if f == "all" else "?f=" + f}" data-filter="{f}">'
+        f'{esc(label)}<sup>{count(f)}</sup></a>'
+        for f, label in FILTERS)
+    return (f'  <div class="navwrap">\n'
+            f'    <nav class="seg" aria-label="Main" style="--i:{i}" data-i="{i}">'
+            f'<span class="seg__thumb" aria-hidden="true"></span>{items}</nav>\n'
+            f'    <div class="sub" role="toolbar" aria-label="Filter work"><span class="sub__thumb" aria-hidden="true"></span>{filters}</div>\n'
+            f'  </div>\n')
 
 
 # ---------------------------------------------------------------- media

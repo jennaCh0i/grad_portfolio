@@ -65,19 +65,28 @@ h1, h2 { margin: 0; font-weight: 400; }
    Main nav — segmented control, fixed top centre, on every page.
    A white thumb slides under the current tab (see main.js).
    ------------------------------------------------------------------ */
-.seg {
-  --w: 112px;
+.navwrap {
   position: fixed;
   top: 16px;
   left: 50%;
   z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateX(-50%);
+}
+/* invisible bridge so the pointer can travel from "Work" down to the filters */
+.navwrap::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 0; }
+.navwrap.is-open::after { height: 16px; }
+.seg {
+  --w: 112px;
+  position: relative;
   display: flex;
   padding: 2px;
   border-radius: 6px;
   background: rgba(163, 163, 163, 0.16);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
-  transform: translateX(-50%);
   user-select: none;
 }
 .seg__thumb {
@@ -105,6 +114,63 @@ h1, h2 { margin: 0; font-weight: 400; }
   transition: color 0.2s ease;
 }
 .seg__item:hover, .seg__item.is-here { color: var(--ink); }
+
+/* Work filters — drop out from under the nav */
+.sub {
+  position: relative;
+  display: flex;
+  margin-top: 6px;
+  padding: 2px;
+  border-radius: 6px;
+  background: rgba(235, 235, 235, 0.72);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  user-select: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.94);
+  filter: blur(4px);
+  transform-origin: 50% 0;
+  transition: opacity 0.22s ease, transform 0.42s cubic-bezier(0.3, 0.75, 0.2, 1), filter 0.3s ease, visibility 0s linear 0.42s;
+}
+.navwrap.is-open .sub {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  filter: none;
+  transition: opacity 0.22s ease, transform 0.5s cubic-bezier(0.25, 1.25, 0.35, 1), filter 0.3s ease, visibility 0s;
+}
+.sub__thumb {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  height: calc(100% - 4px);
+  width: var(--tw, 0);
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  transform: translateX(var(--tx, 0));
+  transition: transform 0.4s cubic-bezier(0.3, 0.75, 0.2, 1), width 0.4s cubic-bezier(0.3, 0.75, 0.2, 1);
+}
+.sub.no-anim .sub__thumb { transition: none; }
+.sub__item {
+  position: relative;
+  padding: 5px 12px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: #8a8a8a;
+  transition: color 0.2s ease;
+}
+/* items ripple in one after another */
+.navwrap .sub__item { opacity: 0; transform: translateY(-3px); transition: color 0.2s ease, opacity 0.2s ease, transform 0.3s ease; }
+.navwrap.is-open .sub__item { opacity: 1; transform: none; transition-delay: calc(var(--n, 0) * 35ms + 60ms); }
+.sub__item:hover, .sub__item.is-on { color: var(--ink); }
+.sub__item sup { margin-left: 2px; font-size: 9px; color: var(--muted); vertical-align: 4px; }
+
+/* cards leaving / arriving when a filter changes */
+.card.is-leaving { opacity: 0; transform: scale(0.97); transition: opacity 0.18s ease, transform 0.18s ease; }
+.card.is-arriving { animation: card-in 0.45s cubic-bezier(0.3, 0.75, 0.2, 1) both; }
 
 .corner {
   position: fixed;
@@ -149,7 +215,7 @@ h1, h2 { margin: 0; font-weight: 400; }
   grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   gap: 16px;
   align-items: start;
-  margin: 32px var(--margin) 0;
+  margin: max(32px, 10vh) var(--margin) 0;
 }
 .work__col { display: flex; flex-direction: column; gap: 24px; }
 .card { animation: card-in 0.4s ease both; }
@@ -395,7 +461,10 @@ h1, h2 { margin: 0; font-weight: 400; }
 }
 
 @media (max-width: 640px) {
-  .seg { --w: 92px; top: 12px; }
+  .navwrap { top: 12px; }
+  .seg { --w: 92px; }
+  .sub__item { padding: 5px 8px; }
+  .sub__item sup { display: none; }
   .corner, .art-top { display: none; }
   /* one column, back in reading order */
   .work { display: flex; flex-direction: column; gap: 28px; }
