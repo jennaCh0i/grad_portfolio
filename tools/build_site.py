@@ -146,7 +146,7 @@ def home():
     return head(f'{SITE["name"]} — Interaction Designer', SITE["bio"], "home") + nav("work") + f'''  <header class="corner">{CLOCK}</header>
 
   <section class="intro" aria-label="Intro">
-    <h1 class="intro__head">{"<br>".join(esc(x) for x in SITE["headline"])}</h1>
+    <h1 class="intro__head">{"<br> ".join(esc(x) for x in SITE["headline"])}</h1>
     <div class="intro__at">{at}</div>
   </section>
 

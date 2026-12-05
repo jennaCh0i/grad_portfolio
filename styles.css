@@ -193,7 +193,6 @@ h1, h2 { margin: 0; font-weight: 400; }
 }
 /* Big statement across the top */
 .intro__head {
-  max-width: 21em;
   font-family: var(--display);
   /* Figma: Saans Medium 35 / 32, tracking -3% (35px from ~1440px wide; scales down below) */
   font-size: clamp(24px, 2.43vw, 35px);
@@ -449,6 +448,7 @@ h1, h2 { margin: 0; font-weight: 400; }
   :root { --margin: 20px; }
   .intro { grid-template-columns: 1fr; padding-top: 88px; }
   .intro__head { font-size: 24px; }
+  .intro__head br { display: none; }
   .intro__at { margin-top: 28px; }
 }
 

@@ -25,7 +25,8 @@ SITE = {
     ],
     "signoff": "Thanks for stopping by.",
     # Home intro (big statement, then two small lines)
-    "headline": ["A product & motion designer working across visual storytelling, interactive systems, and digital experiences."],
+    # one item per line on desktop (lines join up on phones)
+    "headline": ["A product & motion designer working", "across visual storytelling, interactive systems,", "and digital experiences."],
     "prev": [("Prev", "Marcom Design", "Apple"), ("", "Graphic Design", "Tesla")],
     "studying": ("Studying", "IXD", "ArtCenter College of Design"),
     # small icons next to the organisations in the intro (assets/logos/)
