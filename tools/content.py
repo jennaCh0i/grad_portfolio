@@ -61,7 +61,7 @@ CARDS = [
      "desc": "3D motion for the Bee Hive project.", "tags": "motion"},
     {"title": "Camper Twin Campaign", "kind": "Campaign", "year": "2025", "href": "/camper", "img": "camper.webp", "hover_video": "/assets/projects/camper/v06.mp4", "shape": "video",
      "desc": "A motion campaign about twins — different in detail, made to be side by side.", "tags": "motion"},
-    {"title": "More than hello, Memrise", "kind": "Concept", "year": "Soon", "img": "memrise.webp", "shape": "tall", "soon": True,
+    {"title": "More than hello, Memrise", "kind": "Concept", "year": "Soon", "img": "memrise-app.webp", "shape": "tall",
      "desc": "Branding and UI for a language-learning app.", "tags": "identity uiux"},
     {"title": "MIT LIST: All Life Alive", "kind": "Identity", "year": "2024", "href": "/all-life-alive", "img": "mit.webp", "shape": "wide",
      "desc": "Wayfinding, exhibition space and catalogue for a bioart exhibition.", "tags": "identity"},
