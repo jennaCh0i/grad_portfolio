@@ -26,7 +26,7 @@ SITE = {
     "signoff": "Thanks for stopping by.",
     # Home intro (big statement, then two small lines)
     "headline": ["Hi! I’m a product & motion designer working across visual storytelling, interactive systems, and digital experiences."],
-    "prev": [("Prev", "Marcom Design", "Apple"), ("", "Graphic Design", "Tesla")],
+    "prev": [("Prev", "Marcom Design Intern", "Apple"), ("", "Graphic Design Intern", "Tesla")],
     "studying": ("Studying", "IXD", "ArtCenter College of Design"),
     # small icons next to the organisations in the intro (assets/logos/)
     "logos": {"Apple": "apple.png", "Tesla": "tesla.png", "ArtCenter College of Design": "artcenter.png"},
