@@ -28,6 +28,8 @@ SITE = {
     "headline": ["Hi! I’m a product & motion designer working across visual storytelling, interactive systems, and digital experiences."],
     "prev": [("Prev", "Marcom Design", "Apple"), ("", "Graphic Design", "Tesla")],
     "studying": ("Studying", "IXD", "ArtCenter College of Design"),
+    # small icons next to the organisations in the intro (assets/logos/)
+    "logos": {"Apple": "apple.png", "Tesla": "tesla.png", "ArtCenter College of Design": "artcenter.png"},
     "location": "Pasadena, CA",
     # Reels page: put your showreel's Vimeo ID here (e.g. "1107782299") and it goes at the top
     "reel": None,

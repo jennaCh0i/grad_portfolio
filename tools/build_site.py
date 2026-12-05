@@ -134,7 +134,9 @@ def card(c, i):
 
 def at_line(label, role, org):
     lead = f'<span class="muted">{esc(label)}</span> ' if label else '<span class="muted at__pad"></span> '
-    return f'<p>{lead}{esc(role)} <span class="muted">@</span> <span class="accent">{esc(org)}</span></p>'
+    logo = SITE.get("logos", {}).get(org)
+    icon = f'<img class="at__logo" src="/assets/logos/{logo}" alt="" width="14" height="14" />' if logo else ""
+    return f'<p>{lead}{esc(role)} <span class="muted">@</span> {icon}<span class="accent">{esc(org)}</span></p>'
 
 
 def home():

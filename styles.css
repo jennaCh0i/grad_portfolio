@@ -205,6 +205,15 @@ h1, h2 { margin: 0; font-weight: 400; }
 /* Prev / Studying — right side, level with the bottom of the statement */
 .intro__at { padding-bottom: 2px; white-space: nowrap; }
 .intro__at p { line-height: 1.6; }
+.at__logo {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin: 0 3px 0 1px;
+  border-radius: 3px;
+  object-fit: cover;
+  vertical-align: -2px;
+}
 .at__pad { display: inline-block; width: 5.4em; }
 .intro__at .muted:first-child:not(.at__pad) { display: inline-block; width: 5.4em; }
 
