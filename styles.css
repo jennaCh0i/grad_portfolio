@@ -188,7 +188,8 @@ h1, h2 { margin: 0; font-weight: 400; }
   align-items: end;
   column-gap: 40px;
   margin: 0 var(--margin);
-  padding-top: clamp(88px, 8vw, 132px);
+  /* the extra 10vh moved here from the grid gap: projects stay put, the intro sits right above them */
+  padding-top: calc(clamp(88px, 8vw, 132px) + max(0px, 10vh - 28px));
 }
 /* Big statement across the top */
 .intro__head {
@@ -215,7 +216,7 @@ h1, h2 { margin: 0; font-weight: 400; }
   grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   gap: 16px;
   align-items: start;
-  margin: max(32px, 10vh) var(--margin) 0;
+  margin: 28px var(--margin) 0;
 }
 .work__col { display: flex; flex-direction: column; gap: 24px; }
 .card { animation: card-in 0.4s ease both; }
