@@ -25,8 +25,7 @@ SITE = {
     ],
     "signoff": "Thanks for stopping by.",
     # Home intro (big statement, then two small lines)
-    "headline": ["I’m an interaction designer with a background in graphic design and motion.",
-                 "I create intuitive experiences that help people stay in the flow."],
+    "headline": ["Product & Motion Designer working across visual storytelling, interactive systems, and digital experiences."],
     "prev": [("Prev", "Marcom Design", "Apple"), ("", "Graphic Design", "Tesla")],
     "studying": ("Studying", "IXD", "ArtCenter College of Design"),
     "location": "Pasadena, CA",

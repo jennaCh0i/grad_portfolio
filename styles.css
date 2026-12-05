@@ -118,19 +118,22 @@ h1, h2 { margin: 0; font-weight: 400; }
   grid-template-areas: "head links" "at links";
   column-gap: 40px;
   margin: 0 var(--margin);
-  padding-top: 112px;
+  padding-top: 84px;
 }
+/* Big statement across the top */
 .intro__head {
   grid-area: head;
-  max-width: 760px;
-  font-size: 22px;
-  line-height: 1.32;
-  letter-spacing: -0.2px;
-  font-weight: 400;
+  max-width: 21em;
+  font-size: clamp(30px, 3.6vw, 56px);
+  line-height: 1.08;
+  letter-spacing: -0.028em;
+  font-weight: 500;
+  color: #4a4a4a;
+  text-wrap: pretty;
 }
 .intro__at {
   grid-area: at;
-  margin-top: 36px;
+  margin-top: 44px;
   padding-top: 12px;
   border-top: 1px solid var(--rule);
   width: min(360px, 100%);
@@ -367,7 +370,7 @@ h1, h2 { margin: 0; font-weight: 400; }
 @media (max-width: 900px) {
   :root { --margin: 20px; }
   .intro { grid-template-columns: 1fr; grid-template-areas: "head" "at" "links"; padding-top: 88px; }
-  .intro__head { font-size: 19px; }
+  .intro__head { font-size: 28px; line-height: 1.12; }
   .intro__links { flex-direction: row; align-items: center; gap: 16px; margin-top: 16px; }
 }
 
