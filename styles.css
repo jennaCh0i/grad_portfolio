@@ -119,14 +119,13 @@ h1, h2 { margin: 0; font-weight: 400; }
 .intro {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas: "head links" "at links";
+  align-items: end;
   column-gap: 40px;
   margin: 0 var(--margin);
-  padding-top: 84px;
+  padding-top: clamp(112px, 12vw, 190px);
 }
 /* Big statement across the top */
 .intro__head {
-  grid-area: head;
   max-width: 22em;
   font-family: var(--display);
   font-size: clamp(24px, 2.5vw, 38px);
@@ -136,24 +135,11 @@ h1, h2 { margin: 0; font-weight: 400; }
   color: #b8b8b8;
   text-wrap: pretty;
 }
-.intro__at {
-  grid-area: at;
-  margin-top: 40px;
-  width: min(360px, 100%);
-}
+/* Prev / Studying — right side, level with the bottom of the statement */
+.intro__at { padding-bottom: 2px; white-space: nowrap; }
 .intro__at p { line-height: 1.6; }
-.at__pad { display: inline-block; width: 4.6em; }
-.intro__at .muted:first-child:not(.at__pad) { display: inline-block; width: 4.6em; }
-.intro__links {
-  grid-area: links;
-  align-self: end;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  line-height: 1.6;
-}
-.intro__link { color: var(--muted); transition: color 0.2s ease; }
-.intro__link:hover { color: var(--ink); }
+.at__pad { display: inline-block; width: 5.4em; }
+.intro__at .muted:first-child:not(.at__pad) { display: inline-block; width: 5.4em; }
 
 /* ------------------------------------------------------------------
    Home — work grid (three columns, mixed heights)
@@ -163,7 +149,7 @@ h1, h2 { margin: 0; font-weight: 400; }
   grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   gap: 16px;
   align-items: start;
-  margin: 28px var(--margin) 0;
+  margin: 44px var(--margin) 0;
 }
 .work__col { display: flex; flex-direction: column; gap: 24px; }
 .card { animation: card-in 0.4s ease both; }
@@ -384,9 +370,9 @@ h1, h2 { margin: 0; font-weight: 400; }
 
 @media (max-width: 900px) {
   :root { --margin: 20px; }
-  .intro { grid-template-columns: 1fr; grid-template-areas: "head" "at" "links"; padding-top: 88px; }
+  .intro { grid-template-columns: 1fr; padding-top: 88px; }
   .intro__head { font-size: 24px; }
-  .intro__links { flex-direction: row; align-items: center; gap: 16px; margin-top: 16px; }
+  .intro__at { margin-top: 28px; }
 }
 
 /* Not enough room beside the column: shortcuts hide; "Back home" + clock

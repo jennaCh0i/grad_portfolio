@@ -139,9 +139,6 @@ def home():
   <section class="intro" aria-label="Intro">
     <h1 class="intro__head">{"<br>".join(esc(x) for x in SITE["headline"])}</h1>
     <div class="intro__at">{at}</div>
-    <nav class="intro__links" aria-label="Links">
-{links}
-    </nav>
   </section>
 
   <main id="work" class="work" aria-label="Work">
