@@ -31,13 +31,14 @@ if (seg) {
   const here = Number(seg.dataset.i);
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let from = null;
-  try { from = sessionStorage.getItem("seg"); } catch (e) {}
+  try { from = sessionStorage.getItem("seg"); sessionStorage.removeItem("seg"); } catch (e) {}
   if (from !== null && Number(from) !== here && !reduce) {
     seg.classList.add("no-anim");
     seg.style.setProperty("--i", from);
     seg.offsetWidth; // apply the start position before animating
     seg.classList.remove("no-anim");
-    requestAnimationFrame(() => seg.style.setProperty("--i", here));
+    // a timer, not requestAnimationFrame: rAF never fires in a background tab, which left the thumb stuck
+    setTimeout(() => seg.style.setProperty("--i", here), 30);
   }
   seg.querySelectorAll(".seg__item").forEach((a) => {
     a.addEventListener("click", (e) => {
