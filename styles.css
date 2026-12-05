@@ -122,14 +122,14 @@ h1, h2 { margin: 0; font-weight: 400; }
   align-items: end;
   column-gap: 40px;
   margin: 0 var(--margin);
-  padding-top: clamp(112px, 12vw, 190px);
+  padding-top: clamp(88px, 8vw, 132px);
 }
 /* Big statement across the top */
 .intro__head {
   max-width: 22em;
   font-family: var(--display);
-  font-size: clamp(24px, 2.5vw, 38px);
-  line-height: 1.12;
+  font-size: clamp(21px, 1.9vw, 30px);
+  line-height: 1.14;
   letter-spacing: -0.02em;
   font-weight: 500;
   color: #b8b8b8;
@@ -149,7 +149,7 @@ h1, h2 { margin: 0; font-weight: 400; }
   grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr));
   gap: 16px;
   align-items: start;
-  margin: 44px var(--margin) 0;
+  margin: 32px var(--margin) 0;
 }
 .work__col { display: flex; flex-direction: column; gap: 24px; }
 .card { animation: card-in 0.4s ease both; }
@@ -371,7 +371,7 @@ h1, h2 { margin: 0; font-weight: 400; }
 @media (max-width: 900px) {
   :root { --margin: 20px; }
   .intro { grid-template-columns: 1fr; padding-top: 88px; }
-  .intro__head { font-size: 24px; }
+  .intro__head { font-size: 21px; }
   .intro__at { margin-top: 28px; }
 }
 
