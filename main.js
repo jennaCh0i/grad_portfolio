@@ -24,36 +24,45 @@ document.querySelectorAll("[data-clock]").forEach((el) => {
   setInterval(tick, 1000);
 });
 
-// Work filters (home), with project counts
-const filterBtns = [...document.querySelectorAll("[data-filter]")];
-const cards = [...document.querySelectorAll(".card[data-tags]")];
-const matches = (card, f) => f === "all" || card.dataset.tags.split(" ").includes(f);
-
-filterBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const f = btn.dataset.filter;
-    filterBtns.forEach((b) => {
-      const on = b === btn;
-      b.classList.toggle("is-active", on);
-      b.setAttribute("aria-pressed", String(on));
+// Main nav: the white thumb slides from the tab you came from to this page's tab,
+// and slides before leaving when you click another tab.
+const seg = document.querySelector(".seg");
+if (seg) {
+  const here = Number(seg.dataset.i);
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let from = null;
+  try { from = sessionStorage.getItem("seg"); } catch (e) {}
+  if (from !== null && Number(from) !== here && !reduce) {
+    seg.classList.add("no-anim");
+    seg.style.setProperty("--i", from);
+    seg.offsetWidth; // apply the start position before animating
+    seg.classList.remove("no-anim");
+    requestAnimationFrame(() => seg.style.setProperty("--i", here));
+  }
+  seg.querySelectorAll(".seg__item").forEach((a) => {
+    a.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+      try { sessionStorage.setItem("seg", Number(seg.style.getPropertyValue("--i"))); } catch (err) {}
+      if (a.classList.contains("is-here") && location.pathname === a.getAttribute("href")) { e.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      if (reduce) return;
+      e.preventDefault();
+      seg.style.setProperty("--i", a.dataset.i);
+      setTimeout(() => { location.href = a.href; }, 200);
     });
-    cards.forEach((c) => { c.hidden = !matches(c, f); });
-    relayout();
   });
-});
+  // coming back with the browser's back button: put the thumb where it belongs
+  window.addEventListener("pageshow", (e) => { if (e.persisted) seg.style.setProperty("--i", here); });
+}
 
-// 2 / 3 column switch — re-deals the cards into N columns, each to the shortest one
+// Work grid (home): deal the cards into 3 / 2 columns, each card to the shortest column
 const work = document.querySelector(".work");
-const colBtns = [...document.querySelectorAll("[data-cols]")];
-let cols = 2;
-try { cols = Number(localStorage.getItem("cols")) === 3 ? 3 : 2; } catch (e) {}
+const cards = [...document.querySelectorAll(".card[data-tags]")];
 const ordered = [...cards].sort((a, b) => a.style.getPropertyValue("--order") - b.style.getPropertyValue("--order"));
 
 function relayout() {
   if (!work) return;
-  const n = window.matchMedia("(max-width: 900px)").matches ? 2 : cols;
+  const n = window.matchMedia("(max-width: 900px)").matches ? 2 : 3;
   work.style.setProperty("--cols", n);
-  work.classList.toggle("work--3", n === 3);
   work.querySelectorAll(".work__col").forEach((c) => c.remove());
   const columns = Array.from({ length: n }, () => {
     const c = document.createElement("div");
@@ -63,27 +72,24 @@ function relayout() {
   });
   const heights = new Array(n).fill(0);
   ordered.forEach((card) => {
-    if (card.hidden) { columns[0].append(card); return; }
     const i = heights.indexOf(Math.min(...heights));
     columns[i].append(card);
     heights[i] += card.getBoundingClientRect().height || 1;
   });
-  colBtns.forEach((b) => {
-    const on = Number(b.dataset.cols) === cols;
-    b.classList.toggle("is-active", on);
-    b.setAttribute("aria-pressed", String(on));
-  });
 }
-
-colBtns.forEach((b) => b.addEventListener("click", () => {
-  cols = Number(b.dataset.cols);
-  try { localStorage.setItem("cols", cols); } catch (e) {}
-  relayout();
-}));
 if (work) {
   relayout();
   let t;
   window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(relayout, 150); });
+}
+
+// Home + Reels: card videos play on their own while they're on screen
+if ("IntersectionObserver" in window) {
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { v.preload = "auto"; v.play().catch(() => {}); } else { v.pause(); }
+  }), { threshold: 0.25 });
+  document.querySelectorAll("video[data-inview-play]").forEach((v) => io.observe(v));
 }
 
 // Card videos that only play on hover (or while on screen, on touch devices)

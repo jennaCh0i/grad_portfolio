@@ -7,7 +7,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import ABOUT, CARDS, FILTERS, PROJECTS, SITE  # noqa: E402
+from content import ABOUT, CARDS, PROJECTS, REELS, SITE  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -51,6 +51,20 @@ TAIL = f'''
 CLOCK = f'<p class="clock" data-clock data-tz="{SITE["timezone"]}" data-city="{SITE["city"]}">{SITE["city"]}.</p>'
 
 
+# ---------------------------------------------------------------- nav (segmented, top centre)
+TABS = [("about", SITE["name"], "/about"), ("work", "Work", "/"), ("reels", "Reels", "/reels")]
+
+
+def nav(active):
+    i = [k for k, _, _ in TABS].index(active)
+    items = "".join(
+        f'<a class="seg__item{" is-here" if k == active else ""}" href="{href}" data-i="{n}"'
+        f'{" aria-current=\"page\"" if k == active else ""}>{esc(label)}</a>'
+        for n, (k, label, href) in enumerate(TABS))
+    return (f'  <nav class="seg" aria-label="Main" style="--i:{i}" data-i="{i}">'
+            f'<span class="seg__thumb" aria-hidden="true"></span>{items}</nav>\n')
+
+
 # ---------------------------------------------------------------- media
 def asset(slug, ref):
     kind, val = ref.split(":", 1)
@@ -86,19 +100,20 @@ def rows_html(slug, rows):
 def card(c, i):
     shape = c.get("shape", "wide")
     if c.get("hover_video"):
+        # plays on its own while it's on screen (see main.js)
         m = (f'<video src="{c["hover_video"]}" poster="/assets/work/{c["img"]}" muted loop playsinline preload="none" '
-             f'data-hover-play></video>')
+             f'data-inview-play></video>')
     elif c.get("video"):
         m = f'<video src="{c["video"]}" poster="/assets/work/{c["img"]}" autoplay muted loop playsinline preload="metadata"></video>'
     elif c.get("img"):
         pos = f' style="object-position:{c["pos"]}"' if c.get("pos") else ""
-        m = f'<img src="/assets/work/{c["img"]}" alt=""{pos} loading="{"eager" if i < 2 else "lazy"}" />'
+        m = f'<img src="/assets/work/{c["img"]}" alt=""{pos} loading="{"eager" if i < 3 else "lazy"}" />'
     else:
         m = f'<span class="card__fill" style="background:{c["fill"]}"></span>'
     title = esc(c["title"]) + (' <span class="card__ext" aria-hidden="true">↗</span>' if c.get("ext") else "")
+    meta = " <span>·</span> ".join(esc(x) for x in (c.get("kind"), c.get("year")) if x)
     inner = (f'<div class="card__media card__media--{shape}">{m}</div>'
-             f'<div class="card__cap"><p class="card__title">{title}</p><p class="card__year">{esc(c.get("year", ""))}</p></div>'
-             f'<p class="card__desc">{esc(c["desc"])}</p>')
+             f'<p class="card__meta">{meta}</p><p class="card__title">{title}</p>')
     cls = "card" + (" card--soon" if c.get("soon") else "")
     if c.get("href"):
         tgt = ' target="_blank" rel="noopener"' if c.get("ext") else ""
@@ -106,71 +121,71 @@ def card(c, i):
     return f'      <article class="{cls}" data-tags="{c["tags"]}" style="--order:{i}">{inner}</article>'
 
 
-def home():
-    left = [card(c, i) for i, c in enumerate(CARDS) if i % 2 == 0]
-    right = [card(c, i) for i, c in enumerate(CARDS) if i % 2 == 1]
-    index = "\n".join([
-        f'        <a class="toc__item" href="/about"><span>About</span><span class="toc__arrow">→</span></a>',
-        f'        <a class="toc__item" href="/fun"><span>Fun</span><span class="toc__arrow">→</span></a>',
-    ])
-    filters = "\n".join(
-        f'      <button class="pill{" is-active" if k == "all" else ""}" data-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{esc(label)}</button>'
-        for k, label in FILTERS)
-    links = "\n".join(
-        f'        <a class="toc__item" href="#" data-link="{k}"{"" if k == "email" else " target=\"_blank\" rel=\"noopener\""}><span>{label}</span><span class="toc__arrow">↗</span></a>'
-        for k, label in [("email", "Email"), ("linkedin", "LinkedIn"), ("resume", "Résumé")])
-    return head(f'{SITE["name"]} — Interaction Designer', SITE["bio"], "home") + f'''
-  <header class="topbar">
-    <a class="mark" href="/" aria-label="{SITE["name"]} — home"></a>
-    {CLOCK}
-  </header>
+def at_line(label, role, org):
+    lead = f'<span class="muted">{esc(label)}</span> ' if label else '<span class="muted at__pad"></span>'
+    return f'<p>{lead}{esc(role)} <span class="muted">@</span> <span class="accent">{esc(org)}</span></p>'
 
-  <aside class="side">
-    <div class="side__intro">
-      <p>{esc(SITE["bio"])}</p>
-      <p>{esc(SITE["currently"])} <span class="accent">{esc(SITE["previously"])}</span></p>
-    </div>
-    <nav class="toc" aria-label="Index">
-      <div class="toc__sec toc__sec--index">
-      <p class="toc__head">Index</p>
-{index}
-      </div>
-      <div class="toc__sec toc__sec--links">
-      <p class="toc__head">Links</p>
+
+def home():
+    cols = [[card(c, i) for i, c in enumerate(CARDS) if i % 3 == k] for k in range(3)]
+    links = "\n".join(
+        f'      <a class="intro__link" href="#" data-link="{k}"{"" if k == "email" else " target=\"_blank\" rel=\"noopener\""}>{label}</a>'
+        for k, label in [("resume", "Résumé"), ("linkedin", "LinkedIn"), ("email", "Email")])
+    at = "".join(at_line(*x) for x in SITE["prev"]) + at_line(*SITE["studying"])
+    grid = "\n".join(f'    <div class="work__col">\n{chr(10).join(col)}\n    </div>' for col in cols)
+    return head(f'{SITE["name"]} — Interaction Designer', SITE["bio"], "home") + nav("work") + f'''  <header class="corner">{CLOCK}</header>
+
+  <section class="intro" aria-label="Intro">
+    <h1 class="intro__head">{"<br>".join(esc(x) for x in SITE["headline"])}</h1>
+    <div class="intro__at">{at}</div>
+    <nav class="intro__links" aria-label="Links">
 {links}
-      </div>
     </nav>
-    <p class="side__foot">©2026 {SITE["name"]} <span class="side__sep">|</span> <span class="muted">Last updated {SITE["updated"]}</span></p>
-  </aside>
+  </section>
 
   <main id="work" class="work" aria-label="Work">
-    <div class="filters" role="toolbar" aria-label="Filter projects">
-{filters}
-      <div class="cols" role="group" aria-label="Columns">
-        <button class="cols__btn is-active" data-cols="2" aria-pressed="true" aria-label="2 columns" title="2 columns"><span class="cols__icon"><i></i><i></i></span></button>
-        <button class="cols__btn" data-cols="3" aria-pressed="false" aria-label="3 columns" title="3 columns"><span class="cols__icon"><i></i><i></i><i></i></span></button>
-      </div>
-    </div>
-    <div class="work__col">
-{chr(10).join(left)}
-    </div>
-    <div class="work__col">
-{chr(10).join(right)}
-    </div>
+{grid}
   </main>
 
-  <p class="signoff">{esc(SITE["signoff"])}</p>
+  <footer class="foot">
+    <p>{esc(SITE["location"])}</p>
+    <p class="muted">Last updated {SITE["updated"]}</p>
+  </footer>
+''' + TAIL
+
+
+def reels():
+    def player(src):
+        if src.startswith("vimeo:"):
+            return asset("", src)
+        return f'<div class="embed embed--loop"><video src="{src}" muted loop playsinline preload="none" data-inview-play></video></div>'
+    items = []
+    if SITE.get("reel"):
+        items.append(f'    <figure class="reel reel--main">{asset("", "vimeo:" + SITE["reel"])}'
+                     f'<figcaption><span class="card__meta">Showreel</span><span class="card__title">{esc(SITE["name"])} — Motion Reel</span></figcaption></figure>')
+    for r in REELS:
+        items.append(f'    <figure class="reel">{player(r["src"])}'
+                     f'<figcaption><span class="card__meta">{esc(r["meta"])}</span><span class="card__title">{esc(r["title"])}</span></figcaption></figure>')
+    return head(f'Reels — {SITE["name"]}', "Motion work by " + SITE["name"], "reels") + nav("reels") + f'''  <header class="corner">{CLOCK}</header>
+
+  <main class="reels-list" aria-label="Reels">
+{chr(10).join(items)}
+  </main>
+
+  <footer class="foot">
+    <p>{esc(SITE["location"])}</p>
+    <p class="muted">Last updated {SITE["updated"]}</p>
+  </footer>
 ''' + TAIL
 
 
 # ---------------------------------------------------------------- article pages
-def article_shell(title, desc, crumb, body, agenda=None):
+def article_shell(title, desc, crumb, body, agenda=None, tab="work"):
     links = ""
     if agenda:
         links = "\n" + "\n".join(
             f'      <a class="agenda__item" href="#{i}" data-section="{i}">{esc(n)}</a>' for i, n in agenda) + "\n    "
-    return head(title, desc, "article") + f'''
-  <aside class="agenda" aria-label="On this page">
+    return head(title, desc, "article") + nav(tab) + f'''  <aside class="agenda" aria-label="On this page">
     <a class="back" href="/">← Back home</a>
     <nav class="agenda__list">{links}</nav>
   </aside>
@@ -249,7 +264,7 @@ def about():
             f'<li><span class="li__a">{esc(a)}</span><span class="li__b">{esc(b)}</span><span class="li__c">{esc(c)}</span></li>'
             for a, b, c in items)
         parts.append(f'    <section class="asec">' + two(f'<h2 class="art__h2">{esc(label)}</h2>', f'<ul class="plist">{rows}</ul>') + "</section>")
-    return article_shell(f'About — {SITE["name"]}', SITE["bio"], "About", "\n".join(parts))
+    return article_shell(f'About — {SITE["name"]}', SITE["bio"], "About", "\n".join(parts), tab="about")
 
 
 def fun():
@@ -269,5 +284,6 @@ if __name__ == "__main__":
     write("index.html", home())
     write("about.html", about())
     write("fun.html", fun())
+    write("reels.html", reels())
     for i, p in enumerate(PROJECTS):
         write(f'{p["slug"]}.html', project(p, PROJECTS[(i + 1) % len(PROJECTS)]))

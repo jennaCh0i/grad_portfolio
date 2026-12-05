@@ -24,31 +24,47 @@ SITE = {
         "My background in motion and creative technology led me to product design, where I focus on understanding users’ needs and creating intuitive experiences that help them stay in the flow.",
     ],
     "signoff": "Thanks for stopping by.",
+    # Home intro (big statement, then two small lines)
+    "headline": ["I’m an interaction designer with a background in graphic design and motion.",
+                 "I create intuitive experiences that help people stay in the flow."],
+    "prev": [("Prev", "Marcom Design", "Apple"), ("", "Graphic Design", "Tesla")],
+    "studying": ("Studying", "IXD", "ArtCenter College of Design"),
+    "location": "Pasadena, CA",
+    # Reels page: put your showreel's Vimeo ID here (e.g. "1107782299") and it goes at the top
+    "reel": None,
 }
+
+# Reels page — motion pieces under the main reel. "vimeo:<id>" or a path to an .mp4
+REELS = [
+    {"title": "Hermès — Vivlio book holder", "meta": "Motion · 2025", "src": "vimeo:1107782299"},
+    {"title": "WIRED logo reveal", "kind": "Motion", "meta": "3D Motion · 2024", "src": "vimeo:1032615423"},
+    {"title": "Hermès — Storytelling", "meta": "2D/3D Motion · 2025", "src": "vimeo:1016915690"},
+    {"title": "Camper Twin Campaign", "kind": "Campaign", "meta": "Campaign · 2025", "src": "/assets/projects/camper/v06.mp4"},
+]
 
 # Home grid, in order. side = which column; shape = tall | wide
 CARDS = [
-    {"title": "Sweetie AI", "year": "2026", "href": "/sweetie", "img": "sweetie.webp", "shape": "wide",
+    {"title": "Sweetie AI", "kind": "Case Study", "year": "2026", "href": "/sweetie", "img": "sweetie.webp", "shape": "wide",
      "desc": "An AI ordering experience for Sweetgreen that turns one word into a starting bowl.", "tags": "uiux motion"},
-    {"title": "Hermès Sponsored Project", "year": "2025", "href": "/hermes", "img": "hermes.webp", "shape": "tall", "pos": "center top",
+    {"title": "Hermès Sponsored Project", "kind": "Sponsored", "year": "2025", "href": "/hermes", "img": "hermes.webp", "shape": "tall", "pos": "center top",
      "desc": "A pocket-sized escape — packaging, illustration and motion for the Vivlio book holder.", "tags": "identity motion"},
     {"title": "WIRED logo reveal", "year": "2024", "href": "/wired", "img": "wired.webp", "hover_video": "/assets/work/wired.mp4", "shape": "wide",
      "desc": "A 3D logo reveal built from soft-body materials in Cinema 4D.", "tags": "motion identity"},
     {"title": "Camper Twin Campaign", "year": "2025", "href": "/camper", "img": "camper.webp", "hover_video": "/assets/projects/camper/v06.mp4", "shape": "video",
      "desc": "A motion campaign about twins — different in detail, made to be side by side.", "tags": "motion"},
-    {"title": "MIT LIST: All Life Alive", "year": "2024", "href": "/all-life-alive", "img": "mit.webp", "shape": "wide",
+    {"title": "MIT LIST: All Life Alive", "kind": "Identity", "year": "2024", "href": "/all-life-alive", "img": "mit.webp", "shape": "wide",
      "desc": "Wayfinding, exhibition space and catalogue for a bioart exhibition.", "tags": "identity"},
-    {"title": "Petersen Automotive Museum", "year": "", "href": "/petersen", "img": "petersen.webp", "shape": "wide",
+    {"title": "Petersen Automotive Museum", "kind": "Identity", "year": "", "href": "/petersen", "img": "petersen.webp", "shape": "wide",
      "desc": "A rebrand built around momentum and the museum’s new gear shift.", "tags": "identity motion"},
-    {"title": "Filmograph LA Internship", "year": "2025", "href": "https://www.filmograph.tv/project/bee-hive", "ext": True, "img": "filmograph.webp", "shape": "wide",
+    {"title": "Filmograph LA Internship", "kind": "Internship", "year": "2025", "href": "https://www.filmograph.tv/project/bee-hive", "ext": True, "img": "filmograph.webp", "shape": "wide",
      "desc": "3D motion for the Bee Hive project.", "tags": "motion internship"},
-    {"title": "Apple Internship", "year": "2026", "href": "https://www.apple.com/macbook-pro/proled-xdr-display/", "ext": True, "img": "apple.webp", "shape": "tall",
+    {"title": "Apple Internship", "kind": "Internship", "year": "2026", "href": "https://www.apple.com/macbook-pro/proled-xdr-display/", "ext": True, "img": "apple.webp", "shape": "tall",
      "desc": "Marcom design internship.", "tags": "motion internship"},
-    {"title": "More than hello, Memrise", "year": "Soon", "img": "memrise.webp", "shape": "tall", "soon": True,
+    {"title": "More than hello, Memrise", "kind": "Concept", "year": "Soon", "img": "memrise.webp", "shape": "tall", "soon": True,
      "desc": "Branding and UI for a language-learning app.", "tags": "identity uiux"},
-    {"title": "Cueue", "year": "Soon", "fill": "#579bfe", "shape": "wide", "soon": True,
+    {"title": "Cueue", "kind": "Concept", "year": "Soon", "fill": "#579bfe", "shape": "wide", "soon": True,
      "desc": "A product for freelancers.", "tags": "uiux"},
-    {"title": "Design OS", "year": "Soon", "fill": "#e3e3e3", "shape": "wide", "soon": True,
+    {"title": "Design OS", "kind": "Concept", "year": "Soon", "fill": "#e3e3e3", "shape": "wide", "soon": True,
      "desc": "A product for designers’ workflow.", "tags": "uiux"},
 ]
 
