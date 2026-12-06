@@ -195,10 +195,10 @@ h1, h2 { margin: 0; font-weight: 400; }
 .intro__head {
   max-width: 21em;
   font-family: var(--display);
-  /* Saans Medium 33 / 32, tracking -3% (33px from ~1440px wide; scales down below) */
+  /* Saans Medium 33 / 32, tracking -2% (33px from ~1440px wide; scales down below) */
   font-size: clamp(23px, 2.29vw, 33px);
   line-height: 0.97;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   font-weight: 500;
   color: #b8b8b8;
   text-wrap: pretty;

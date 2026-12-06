@@ -25,7 +25,7 @@ SITE = {
     ],
     "signoff": "Thanks for stopping by.",
     # Home intro (big statement, then two small lines)
-    "headline": ["Hi! I’m a product & motion designer working across visual storytelling, interactive systems, and digital experiences."],
+    "headline": ["Hi! I’m Jenna Choi. A product & motion designer working across visual storytelling, interactive systems, and digital experiences."],
     "prev": [("Prev", "Marcom Design Intern", "Apple"), ("", "Graphic Design Intern", "Tesla")],
     "studying": ("Studied", "IXD", "ArtCenter College of Design"),
     # small icons next to the organisations in the intro (assets/logos/)
