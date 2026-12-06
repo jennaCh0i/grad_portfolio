@@ -206,6 +206,8 @@ h1, h2 { margin: 0; font-weight: 400; }
 /* Prev / Studying — right side, level with the bottom of the statement */
 .intro__at { padding-bottom: 2px; white-space: nowrap; }
 .intro__at p { line-height: 1.6; }
+/* every word in these lines is black: labels, "@" and the organisations */
+.intro__at .muted, .intro__at .accent { color: var(--ink); }
 .at__logo {
   display: inline-block;
   width: 14px;
