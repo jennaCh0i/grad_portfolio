@@ -47,7 +47,7 @@ REELS = [
 CARDS = [
     {"title": "Apple Internship", "kind": "Internship", "year": "2026", "href": "https://www.apple.com/macbook-pro/proled-xdr-display/", "ext": True, "img": "apple-loop.webp", "hover_video": "/assets/work/apple.mp4", "shape": "video",
      "desc": "Marcom design internship.", "tags": "motion internship"},
-    {"title": "vivlío: Luxury Lifestyle Accessories", "kind": "Sponsored", "year": "2025", "href": "/hermes", "img": "hermes.webp", "shape": "tall", "pos": "center top",
+    {"title": "vivlío: Luxury Lifestyle Accessories", "kind": "Sponsored", "year": "2025", "href": "/vivlio", "img": "hermes.webp", "shape": "tall", "pos": "center top",
      "desc": "A pocket-sized escape — packaging, illustration and motion for the Vivlio book holder.", "tags": "identity motion"},
     {"title": "WIRED: Logo Animation", "kind": "Motion", "year": "2024", "href": "/wired", "img": "wired.webp", "hover_video": "/assets/work/wired.mp4", "shape": "wide",
      "desc": "A 3D logo reveal built from soft-body materials in Cinema 4D.", "tags": "motion identity"},
@@ -88,7 +88,7 @@ ABOUT = {
 
 PROJECTS = [
     {
-        "slug": "hermes",
+        "slug": "vivlio",
         "card": "vivlío: Luxury Lifestyle Accessories",
         "meta": "Hermès Sponsored Project · 2D/3D Motion Graphics + Visual · 2025",
         "title": "Vivlio book holder — Your Imaginary World, In Your Pocket",
