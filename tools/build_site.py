@@ -233,7 +233,8 @@ def project(p, nxt):
         parts.append("    " + DIVIDER)
         parts.append("    " + two('<p class="lbl">What I did</p><h2 class="art__h2">My deliverables</h2>',
                                   "<ol>" + "".join(f"<li>{esc(d)}</li>" for d in p["deliverables"]) + "</ol>"))
-    parts.append("    " + DIVIDER)
+    if p["sections"]:
+        parts.append("    " + DIVIDER)
     for sec in p["sections"]:
         left = (f'<p class="lbl">{esc(sec["label"])}</p><h2 class="art__h2">{esc(sec["heading"])}</h2>'
                 if sec.get("heading") else f'<h2 class="art__h2">{esc(sec["label"])}</h2>')
