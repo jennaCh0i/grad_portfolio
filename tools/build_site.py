@@ -77,12 +77,12 @@ def nav(active):
 
 
 # ---------------------------------------------------------------- media
-def asset(slug, ref):
+def asset(slug, ref, alt=""):
     kind, val = ref.split(":", 1)
     base = f"/assets/projects/{slug}"
     if kind == "i":
         ext = "gif" if os.path.exists(os.path.join(ROOT, f"assets/projects/{slug}/{val}.gif")) else "webp"
-        return f'<img src="{base}/{val}.{ext}" alt="" loading="lazy" decoding="async" />'
+        return f'<img src="{base}/{val}.{ext}" alt="{esc(alt)}" loading="lazy" decoding="async" />'
     if kind == "v":
         # first frame shows as a still; plays on hover (see main.js)
         return f'<video src="{base}/v{val}.mp4#t=0.1" muted loop playsinline preload="metadata" data-hover-play></video>'
@@ -100,6 +100,12 @@ def media(slug, item):
     if cap:
         out += f"<figcaption>{esc(cap)}</figcaption>"
     return out + "</figure>"
+
+
+def bare_media(slug, item):
+    """Story layout: no visible captions; a caption becomes the image's alt text."""
+    ref, cap = item if isinstance(item, tuple) else (item, None)
+    return f'<figure class="fig">{asset(slug, ref, cap or "")}</figure>'
 
 
 def rows_html(slug, rows):
@@ -187,7 +193,7 @@ def reels():
 
 
 # ---------------------------------------------------------------- article pages
-def article_shell(title, desc, crumb, body, agenda=None, tab="work"):
+def article_shell(title, desc, crumb, body, agenda=None, tab="work", main_cls="art"):
     links = ""
     if agenda:
         links = "\n" + "\n".join(
@@ -198,7 +204,7 @@ def article_shell(title, desc, crumb, body, agenda=None, tab="work"):
   </aside>
   <header class="art-top">{CLOCK}</header>
 
-  <main class="art">
+  <main class="{main_cls}">
     <p class="crumb"><a href="/">Home</a> <span>/</span> {esc(crumb)}</p>
 {body}
   </main>
@@ -259,6 +265,37 @@ def project(p, nxt):
     return article_shell(f'{p["card"]} — {SITE["name"]}', p["summary"], p["card"], "\n".join(parts), agenda)
 
 
+def story_project(p, nxt):
+    """Narrative case-study layout (after kristopherboyce.com/work/strava): big title, intro and tags,
+    full-width hero, then sections of heading + text followed by wide media with no captions,
+    and credits at the end."""
+    s = p["slug"]
+    paras = lambda body: "".join(f"<p>{esc(t)}</p>" for t in ([body] if isinstance(body, str) else body))
+    parts = [
+        f'''    <header class="st-head" id="overview">
+      <h1 class="st-title">{esc(p["name"])}</h1>
+      <div class="st-intro">{paras(p["summary"])}<p class="st-tags">{esc(p["tags"])}</p></div>
+    </header>''',
+        f'''    <div class="st-hero">{bare_media(s, p["hero"])}</div>''',
+    ]
+    for sec in p["sections"]:
+        text = f'<h2 class="st-h2">{esc(sec["label"])}</h2><div class="st-body">{paras(sec.get("body", ""))}'
+        if sec.get("link"):
+            t, u = sec["link"]
+            text += f'<p><a class="ulink" href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a></p>'
+        text += "</div>"
+        rows = "\n".join(f'<div class="row row--{len(r)}">' + "".join(bare_media(s, i) for i in r) + "</div>" for r in sec.get("rows", []))
+        parts.append(f'    <section class="st-sec" id="{sec["id"]}">\n      <div class="st-text">{text}</div>\n{rows}\n    </section>')
+    credits = "".join(
+        f'<div class="st-credit"><h2 class="st-h2">{esc(h)}</h2><div class="st-body">'
+        + "".join(f'<p><span class="k">{esc(k)}:</span> {v.replace("<br>", ", ")}</p>' if k else f"<p>{esc(v)}</p>" for k, v in items)
+        + "</div></div>" for h, items in p["credits"])
+    parts.append(f'    <section class="st-credits">{credits}</section>')
+    parts.append(f'''    <nav class="st-next"><p class="lbl">Next project</p><h2 class="st-h2"><a class="ulink" href="/{nxt["slug"]}">{esc(nxt["card"])} →</a></h2><p><a class="ulink" href="/">← Back to all work</a></p></nav>''')
+    return article_shell(f'{p["card"]} — {SITE["name"]}', " ".join([p["summary"]] if isinstance(p["summary"], str) else p["summary"]),
+                         p["card"], "\n".join(parts), None, main_cls="art art--story")
+
+
 def about():
     contact = "".join(
         f'<p><a class="ulink" href="#" data-link="{k}"{"" if k == "email" else " target=\"_blank\" rel=\"noopener\""}>{label} ↗</a></p>'
@@ -294,4 +331,5 @@ if __name__ == "__main__":
     write("fun.html", fun())
     write("reels.html", reels())
     for i, p in enumerate(PROJECTS):
-        write(f'{p["slug"]}.html', project(p, PROJECTS[(i + 1) % len(PROJECTS)]))
+        nxt = PROJECTS[(i + 1) % len(PROJECTS)]
+        write(f'{p["slug"]}.html', (story_project if p.get("layout") == "story" else project)(p, nxt))

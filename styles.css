@@ -440,6 +440,71 @@ h1, h2 { margin: 0; font-weight: 400; }
   padding: 0 var(--margin) 20px;
 }
 
+/* Story layout (Memrise) — after kristopherboyce.com/work/strava: wide column, big title,
+   heading + text then media with no captions, credits at the end */
+.art--story { width: min(1120px, calc(100% - 2 * var(--margin))); }
+.st-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: end;
+  margin-top: 72px;
+}
+.st-title {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(44px, 7vw, 96px);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.st-intro { display: flex; flex-direction: column; gap: 1em; max-width: 34em; }
+.st-intro p, .st-body p { font-size: 15px; line-height: 1.55; }
+.st-intro .st-tags { color: var(--muted); font-size: var(--small); }
+.st-hero { margin-top: 56px; }
+.st-sec { margin-top: 128px; }
+.st-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  margin-bottom: 48px;
+}
+.st-h2 {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+.st-body { display: flex; flex-direction: column; gap: 1em; max-width: 34em; }
+.art--story .row { gap: 16px; }
+.art--story .row + .row { margin-top: 16px; }
+.st-credits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  margin-top: 128px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+.st-credit .st-h2 { font-size: 15px; margin-bottom: 12px; }
+.st-credit .st-body p { font-size: var(--small); color: var(--ink); }
+.st-next {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: 40px;
+  margin-top: 96px;
+}
+.st-next .lbl { grid-column: 1; }
+.st-next .st-h2 { grid-column: 1; }
+.st-next p:last-child { grid-column: 2; grid-row: 2; align-self: end; }
+@media (max-width: 640px) {
+  .st-head, .st-text, .st-credits, .st-next { grid-template-columns: 1fr; gap: 20px; }
+  .st-head { margin-top: 40px; }
+  .st-sec { margin-top: 88px; }
+  .st-text { margin-bottom: 28px; }
+  .st-next p:last-child { grid-column: 1; grid-row: auto; }
+}
+
 /* ------------------------------------------------------------------
    Tablet / mobile
    ------------------------------------------------------------------ */
