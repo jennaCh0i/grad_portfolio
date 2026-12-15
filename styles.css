@@ -540,3 +540,11 @@ h1, h2 { margin: 0; font-weight: 400; }
   .card { animation: none; }
   .seg__thumb { transition: none; }
 }
+/* Phones: a short two-line hello, no experience lines — straight into the work */
+.intro__short { display: none; }
+@media (max-width: 640px) {
+  .intro__long, .intro__at { display: none; }
+  .intro__short { display: inline; }
+  .intro { padding-top: 140px; }
+  .work { margin-top: 24px; }
+}
