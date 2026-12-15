@@ -65,6 +65,8 @@ parking.hidden = true;
 function relayout() {
   if (!work) return;
   const n = window.matchMedia("(max-width: 900px)").matches ? 2 : 3;
+  // keep the page's height while the cards are re-dealt, so the scroll position can't collapse
+  work.style.minHeight = work.offsetHeight + "px";
   work.style.setProperty("--cols", n);
   work.querySelectorAll(".work__col").forEach((c) => c.remove());
   const columns = Array.from({ length: n }, () => {
@@ -80,12 +82,20 @@ function relayout() {
     columns[i].append(card);
     heights[i] += card.getBoundingClientRect().height || 1;
   });
+  work.style.minHeight = "";
 }
 if (work) {
   work.after(parking);
   relayout();
-  let t;
-  window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(relayout, 150); });
+  // Only re-deal when the WIDTH changes. On phones the address bar shows/hides while you scroll,
+  // which fires "resize" with a new height only; re-dealing then emptied the grid for a moment,
+  // the page got short, and the browser snapped you back to the top.
+  let t, lastW = window.innerWidth;
+  window.addEventListener("resize", () => {
+    if (window.innerWidth === lastW) return;
+    lastW = window.innerWidth;
+    clearTimeout(t); t = setTimeout(relayout, 150);
+  });
 }
 
 // Work filters — they live in the nav and slide out when you hover "Work".
