@@ -46,8 +46,8 @@ REELS = [
 
 # Home grid, in order. side = which column; shape = tall | wide
 CARDS = [
-    {"title": "Apple Internship", "kind": "Internship", "year": "2026", "href": "https://www.apple.com/macbook-pro/proled-xdr-display/", "ext": True, "img": "apple-loop.webp", "hover_video": "/assets/work/apple.mp4", "shape": "video",
-     "desc": "Marcom design internship.", "tags": "motion internship"},
+    {"title": "Apple Internship", "kind": "Internship", "year": "2026", "href": "/apple", "img": "apple-loop.webp", "hover_video": "/assets/work/apple.mp4", "shape": "video",
+     "desc": "Marcom design internship. Password protected.", "tags": "motion internship"},
     {"title": "vivlío: Luxury Lifestyle Accessories", "kind": "Sponsored", "year": "2025", "href": "/vivlio", "img": "hermes.webp", "shape": "tall", "pos": "center top",
      "desc": "A pocket-sized escape — packaging, illustration and motion for the Vivlio book holder.", "tags": "identity motion"},
     {"title": "WIRED: Logo Animation", "kind": "Motion", "year": "2024", "href": "/wired", "img": "wired.webp", "hover_video": "/assets/work/wired.mp4", "shape": "wide",
@@ -344,4 +344,20 @@ PROJECTS = [
         "facts": [("Category", "UI/UX"), ("Status", "Case study in progress")],
         "sections": [],
     },
+    {
+        "slug": "apple",
+        "card": "Apple Internship",
+        "meta": "Marcom Design Internship · 2026",
+        "title": "Apple — Marcom Design Internship",
+        "summary": "Motion and design work from my internship on Apple’s Marketing Communications design team.",
+        "note": "Shared privately. Please don’t share or repost this work.",
+        "hero": "v:01",
+        "facts": [("Role", "Marcom Design Intern"), ("Timeline", "02.2026 – 08.2026")],
+        "sections": [
+            {"id": "work", "nav": "Work", "label": "Shipped work",
+             "body": "Contributed design and motion to the MacBook Pro launch page.",
+             "link": ("See it on apple.com ↗", "https://www.apple.com/macbook-pro/proled-xdr-display/")},
+        ],
+    },
 ]
+
