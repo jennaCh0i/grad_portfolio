@@ -162,20 +162,40 @@ def home():
 
 
 def reels():
-    def player(src):
-        if src.startswith("vimeo:"):
-            return asset("", src)
-        return f'<div class="embed embed--loop"><video src="{src}" muted loop playsinline preload="none" data-inview-play></video></div>'
-    items = []
+    """One player plus a list beside it: the showreel plays first, the other pieces swap in on click (main.js)."""
+    entries = []
     if SITE.get("reel"):
-        items.append(f'    <figure class="reel reel--main">{asset("", "vimeo:" + SITE["reel"])}'
-                     f'<figcaption class="card__cap"><span class="card__title">{esc(SITE["name"])} — Motion Reel</span><span class="card__meta">Showreel</span></figcaption></figure>')
-    for r in REELS:
-        items.append(f'    <figure class="reel">{player(r["src"])}'
-                     f'<figcaption class="card__cap"><span class="card__title">{esc(r["title"])}</span><span class="card__meta">{esc(r["meta"])}</span></figcaption></figure>')
+        entries.append({"title": f'{SITE["name"]} — Motion Reel', "meta": "Showreel · 2026", "src": SITE["reel"]})
+    entries += REELS
+
+    def player(src, autoplay=False):
+        if src.startswith("vimeo:") or src.isdigit():
+            vid = src.split(":", 1)[-1]
+            return (f'<iframe src="https://player.vimeo.com/video/{vid}?title=0&byline=0&portrait=0&dnt=1{"&autoplay=1" if autoplay else ""}" '
+                    f'allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video"></iframe>')
+        poster = src.rsplit(".", 1)[0] + ".webp"
+        poster_attr = f' poster="{poster}"' if os.path.exists(os.path.join(ROOT, poster.lstrip("/"))) else ""
+        return f'<video src="{src}"{poster_attr} controls playsinline preload="metadata"{" autoplay" if autoplay else ""}></video>'
+
+    first = entries[0]
+    picks = "\n".join(
+        f'        <li><button class="reel-pick{" is-on" if n == 0 else ""}" type="button" data-src="{esc(e["src"])}" '
+        f'data-title="{esc(e["title"])}" data-meta="{esc(e["meta"])}"{" aria-current=\"true\"" if n == 0 else ""}>'
+        f'<span class="reel-pick__n">{n + 1:02d}</span><span class="reel-pick__t">{esc(e["title"])}</span>'
+        f'<span class="reel-pick__m">{esc(e["meta"])}</span></button></li>'
+        for n, e in enumerate(entries))
+    items = [f'''    <figure class="reel reel--main">
+      <div class="embed" data-reel-stage>{player(first["src"])}</div>
+      <figcaption class="card__cap"><span class="card__title" data-reel-title>{esc(first["title"])}</span><span class="card__meta" data-reel-meta>{esc(first["meta"])}</span></figcaption>
+    </figure>
+    <nav class="reel-side" aria-label="Choose a reel">
+      <ol>
+{picks}
+      </ol>
+    </nav>''']
     return head(f'Reels — {SITE["name"]}', "Motion work by " + SITE["name"], "reels") + nav("reels") + f'''  <header class="corner">{CLOCK}</header>
 
-  <main class="reels-list" aria-label="Reels">
+  <main class="reels-list reels-split" aria-label="Reels">
 {chr(10).join(items)}
   </main>
 

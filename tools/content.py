@@ -32,11 +32,12 @@ SITE = {
     # small icons next to the organisations in the intro (assets/logos/)
     "logos": {"Apple": "apple.png", "Tesla": "tesla.png", "ArtCenter College of Design": "artcenter.png"},
     "location": "Pasadena, CA",
-    # Reels page: put your showreel's Vimeo ID here (e.g. "1107782299") and it goes at the top
-    "reel": None,
+    # Reels page: the main showreel (first in the player) — "vimeo:<id>" or a path to an .mp4
+    "reel": "/assets/reels/jenna-choi-reel.mp4",
 }
 
-# Reels page — motion pieces under the main reel. "vimeo:<id>" or a path to an .mp4
+# Reels page — other motion pieces, listed beside the main reel; click one to play it in the player.
+# "vimeo:<id>" or a path to an .mp4
 REELS = [
     {"title": "Hermès — Vivlio book holder", "meta": "Motion · 2025", "src": "vimeo:1107782299"},
     {"title": "WIRED logo reveal", "meta": "3D Motion · 2024", "src": "vimeo:1032615423"},

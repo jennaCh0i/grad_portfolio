@@ -241,3 +241,26 @@ if (sectionLinks.length && "IntersectionObserver" in window) {
     if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) mark(targets[targets.length - 1].id);
   }, { passive: true });
 }
+
+// Reels: one player; the list beside it swaps which piece plays (the 30s showreel loads first)
+const stage = document.querySelector("[data-reel-stage]");
+if (stage) {
+  const title = document.querySelector("[data-reel-title]");
+  const meta = document.querySelector("[data-reel-meta]");
+  const picks = [...document.querySelectorAll(".reel-pick")];
+  const playerFor = (src) => {
+    if (src.startsWith("vimeo:") || /^\d+$/.test(src)) {
+      const id = src.split(":").pop();
+      return `<iframe src="https://player.vimeo.com/video/${id}?title=0&byline=0&portrait=0&dnt=1&autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Video"></iframe>`;
+    }
+    return `<video src="${src}" controls playsinline autoplay preload="metadata"></video>`;
+  };
+  picks.forEach((btn) => btn.addEventListener("click", () => {
+    if (btn.classList.contains("is-on")) return;
+    picks.forEach((b) => { b.classList.toggle("is-on", b === btn); b.toggleAttribute("aria-current", b === btn); });
+    stage.innerHTML = playerFor(btn.dataset.src);
+    title.textContent = btn.dataset.title;
+    meta.textContent = btn.dataset.meta;
+    if (window.matchMedia("(max-width: 900px)").matches) stage.scrollIntoView({ behavior: "smooth", block: "center" });
+  }));
+}
