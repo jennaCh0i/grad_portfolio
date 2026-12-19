@@ -48,7 +48,7 @@ function lockPage(message = '') {
     <form class="lock__box" method="post" action="/apple">
       <a class="back" href="/">← Back home</a>
       <h1>Apple Internship</h1>
-      <p>This project is password protected. Enter the password to view it.</p>
+      <p>This project is password protected. Enter the password to view it, or get in touch and let’s connect.</p>
       <div class="lock__row">
         <input type="password" name="password" aria-label="Password" placeholder="Password" autocomplete="current-password" required autofocus />
         <button type="submit">View</button>
@@ -65,15 +65,14 @@ function lockPage(message = '') {
 }
 
 export default async function middleware(request) {
-  const password = process.env.APPLE_PASSWORD;
-  if (!password) return lockPage('This page isn’t open yet.');
-
-  const expected = await token(password);
+  // Until APPLE_PASSWORD is set, the normal prompt shows and no password works.
+  const password = process.env.APPLE_PASSWORD || null;
+  const expected = password ? await token(password) : null;
   const url = new URL(request.url);
 
   if (request.method === 'POST' && (url.pathname === '/apple' || url.pathname === '/apple.html')) {
     const form = await request.formData();
-    if (form.get('password') !== password) return lockPage('That password isn’t right. Try again.');
+    if (!password || form.get('password') !== password) return lockPage('That password isn’t right. Try again.');
     return new Response(null, {
       status: 303,
       headers: {
@@ -84,8 +83,8 @@ export default async function middleware(request) {
   }
 
   // Unlocked: continue to the page or file as usual (same as next() from @vercel/functions)
-  if (readCookie(request, COOKIE) === expected) return new Response(null, { headers: { 'x-middleware-next': '1' } });
+  if (expected && readCookie(request, COOKIE) === expected) return new Response(null, { headers: { 'x-middleware-next': '1' } });
 
-  if (url.pathname.startsWith('/assets/')) return new Response('Not found', { status: 404 });
+  if (url.pathname.startsWith('/assets/')) return new Response('Password required', { status: 401 });
   return lockPage();
 }

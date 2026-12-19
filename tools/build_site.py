@@ -248,6 +248,9 @@ def project(p, nxt):
         if sec.get("link"):
             t, u = sec["link"]
             right += f'<p><a class="ulink" href="{esc(u)}" target="_blank" rel="noopener">{esc(t)}</a></p>'
+        if sec.get("contact"):  # Email / LinkedIn, filled in by main.js (LINKS)
+            right += ('<p><a class="ulink" href="#" data-link="email">Email ↗</a> &nbsp; '
+                      '<a class="ulink" href="#" data-link="linkedin" target="_blank" rel="noopener">LinkedIn ↗</a></p>')
         block = f'    <section class="asec" id="{sec["id"]}">\n      ' + two(left, right)
         if sec.get("rows"):
             block += "\n" + rows_html(s, sec["rows"])
