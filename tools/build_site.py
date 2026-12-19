@@ -125,12 +125,8 @@ def card(c, i):
     meta = " <span>·</span> ".join(esc(x) for x in (c.get("kind"), c.get("year")) if x)
     inner = (f'<div class="card__media card__media--{shape}">{m}</div>'
              f'<div class="card__cap"><p class="card__title">{title}</p><p class="card__meta">{meta}</p></div>')
-    if c.get("note"):  # e.g. NDA work: no page, just an invitation to talk
-        inner += f'<p class="card__note">{esc(c["note"])}</p>'
     cls = "card" + (" card--soon" if c.get("soon") else "")
-    if c.get("link"):  # contact link filled in by main.js (LINKS), e.g. "email" -> mailto
-        inner = f'<a class="card__link" href="#" data-link="{c["link"]}">{inner}</a>'
-    elif c.get("href"):
+    if c.get("href"):
         tgt = ' target="_blank" rel="noopener"' if c.get("ext") else ""
         inner = f'<a class="card__link" href="{c["href"]}"{tgt}>{inner}</a>'
     return f'      <article class="{cls}" data-tags="{c["tags"]}" style="--order:{i}">{inner}</article>'
