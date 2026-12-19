@@ -36,13 +36,13 @@ SITE = {
     "reel": "/assets/reels/jenna-choi-reel.mp4",
 }
 
-# Reels page — other motion pieces, listed beside the main reel; click one to play it in the player.
-# "vimeo:<id>" or a path to an .mp4
+# Reels page — other motion pieces, shown as previews under the main reel; click one to play it in the player.
+# "vimeo:<id>" or a path to an .mp4; "thumb" = the preview image
 REELS = [
-    {"title": "Hermès — Vivlio book holder", "meta": "Motion · 2025", "src": "vimeo:1107782299"},
-    {"title": "WIRED logo reveal", "meta": "3D Motion · 2024", "src": "vimeo:1032615423"},
-    {"title": "Hermès — Storytelling", "meta": "2D/3D Motion · 2025", "src": "vimeo:1016915690"},
-    {"title": "Camper Twin Campaign", "meta": "Campaign · 2025", "src": "/assets/projects/camper/v06.mp4"},
+    {"title": "Hermès — Vivlio book holder", "meta": "Motion · 2025", "src": "vimeo:1107782299", "thumb": "/assets/projects/vivlio/08.webp"},
+    {"title": "WIRED logo reveal", "meta": "3D Motion · 2024", "src": "vimeo:1032615423", "thumb": "/assets/work/wired.webp"},
+    {"title": "Hermès — Storytelling", "meta": "2D/3D Motion · 2025", "src": "vimeo:1016915690", "thumb": "/assets/projects/vivlio/03.webp"},
+    {"title": "Camper Twin Campaign", "meta": "Campaign · 2025", "src": "/assets/projects/camper/v06.mp4", "thumb": "/assets/work/camper.webp"},
 ]
 
 # Home grid, in order. side = which column; shape = tall | wide

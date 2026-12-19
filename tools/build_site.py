@@ -162,7 +162,7 @@ def home():
 
 
 def reels():
-    """One player plus a list beside it: the showreel plays first, the other pieces swap in on click (main.js)."""
+    """One centered player with preview thumbnails below: the showreel plays first, a preview swaps its piece in (main.js)."""
     entries = []
     if SITE.get("reel"):
         entries.append({"title": f'{SITE["name"]} — Motion Reel', "meta": "Showreel · 2026", "src": SITE["reel"]})
@@ -178,24 +178,25 @@ def reels():
         return f'<video src="{src}"{poster_attr} controls playsinline preload="metadata"{" autoplay" if autoplay else ""}></video>'
 
     first = entries[0]
+    first.setdefault("thumb", first["src"].rsplit(".", 1)[0] + ".webp")
     picks = "\n".join(
         f'        <li><button class="reel-pick{" is-on" if n == 0 else ""}" type="button" data-src="{esc(e["src"])}" '
         f'data-title="{esc(e["title"])}" data-meta="{esc(e["meta"])}"{" aria-current=\"true\"" if n == 0 else ""}>'
-        f'<span class="reel-pick__n">{n + 1:02d}</span><span class="reel-pick__t">{esc(e["title"])}</span>'
-        f'<span class="reel-pick__m">{esc(e["meta"])}</span></button></li>'
+        f'<span class="reel-pick__img"><img src="{esc(e.get("thumb", ""))}" alt="" loading="lazy" decoding="async" /></span>'
+        f'<span class="reel-pick__t">{esc(e["title"])}</span><span class="reel-pick__m">{esc(e["meta"])}</span></button></li>'
         for n, e in enumerate(entries))
     items = [f'''    <figure class="reel reel--main">
       <div class="embed" data-reel-stage>{player(first["src"])}</div>
       <figcaption class="card__cap"><span class="card__title" data-reel-title>{esc(first["title"])}</span><span class="card__meta" data-reel-meta>{esc(first["meta"])}</span></figcaption>
     </figure>
-    <nav class="reel-side" aria-label="Choose a reel">
+    <nav class="reel-strip" aria-label="Choose a reel">
       <ol>
 {picks}
       </ol>
     </nav>''']
     return head(f'Reels — {SITE["name"]}', "Motion work by " + SITE["name"], "reels") + nav("reels") + f'''  <header class="corner">{CLOCK}</header>
 
-  <main class="reels-list reels-split" aria-label="Reels">
+  <main class="reels-list" aria-label="Reels">
 {chr(10).join(items)}
   </main>
 

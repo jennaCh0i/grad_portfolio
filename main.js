@@ -242,7 +242,7 @@ if (sectionLinks.length && "IntersectionObserver" in window) {
   }, { passive: true });
 }
 
-// Reels: one player; the list beside it swaps which piece plays (the 30s showreel loads first)
+// Reels: one player; the previews below it swap which piece plays (the 30s showreel loads first)
 const stage = document.querySelector("[data-reel-stage]");
 if (stage) {
   const title = document.querySelector("[data-reel-title]");
@@ -261,6 +261,6 @@ if (stage) {
     stage.innerHTML = playerFor(btn.dataset.src);
     title.textContent = btn.dataset.title;
     meta.textContent = btn.dataset.meta;
-    if (window.matchMedia("(max-width: 900px)").matches) stage.scrollIntoView({ behavior: "smooth", block: "center" });
+    stage.scrollIntoView({ behavior: "smooth", block: "center" });
   }));
 }
