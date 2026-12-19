@@ -25,6 +25,8 @@
   --sans: "Fustat", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Saans", "Fustat", system-ui, -apple-system, sans-serif;
   --small: 13px;
+  /* page content starts below the fixed nav AND its open Work filters, so nothing sits under them */
+  --nav-clear: 104px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -189,7 +191,7 @@ h1, h2 { margin: 0; font-weight: 400; }
   column-gap: 40px;
   margin: 0 var(--margin);
   /* the extra 10vh moved here from the grid gap: projects stay put, the intro sits right above them */
-  padding-top: calc(clamp(88px, 8vw, 132px) + max(0px, 10vh - 28px));
+  padding-top: calc(clamp(var(--nav-clear), 8vw, 132px) + max(0px, 10vh - 28px));
 }
 /* Big statement across the top */
 .intro__head {
@@ -277,7 +279,7 @@ h1, h2 { margin: 0; font-weight: 400; }
 .reels-list {
   width: min(960px, calc(100% - 2 * var(--margin)));
   margin: 0 auto;
-  padding-top: 88px;
+  padding-top: var(--nav-clear);
   display: flex;
   flex-direction: column;
   gap: 56px;
@@ -381,9 +383,9 @@ h1, h2 { margin: 0; font-weight: 400; }
 .art {
   width: min(720px, calc(100% - 2 * var(--margin)));
   margin: 0 auto;
-  padding: 42px 0 0;
+  padding: var(--nav-clear) 0 0;
 }
-.art [id] { scroll-margin-top: 32px; }
+.art [id] { scroll-margin-top: var(--nav-clear); }
 .crumb { color: var(--ink); }
 .crumb a { color: var(--muted); transition: color 0.2s ease; }
 .crumb a:hover { color: var(--ink); }
@@ -489,7 +491,7 @@ h1, h2 { margin: 0; font-weight: 400; }
 
 @media (max-width: 900px) {
   :root { --margin: 20px; }
-  .intro { grid-template-columns: 1fr; padding-top: 88px; }
+  .intro { grid-template-columns: 1fr; padding-top: var(--nav-clear); }
   .intro__head { font-size: 23px; }
   .intro__at { margin-top: 28px; }
 }
@@ -510,7 +512,7 @@ h1, h2 { margin: 0; font-weight: 400; }
     background: linear-gradient(var(--bg) 72%, rgba(247, 247, 247, 0));
     pointer-events: none;
   }
-  .art { padding-top: 46px; }
+  .art { padding-top: var(--nav-clear); }
 }
 
 @media (max-width: 640px) {
@@ -526,14 +528,14 @@ h1, h2 { margin: 0; font-weight: 400; }
   .two { grid-template-columns: 1fr; gap: 20px; }
   .art__title { margin-top: 48px; font-size: 26px; }
   .row--2, .row--3 { grid-template-columns: 1fr; }
-  .reels-list { padding-top: 64px; gap: 40px; }
+  .reels-list { padding-top: var(--nav-clear); gap: 40px; }
   .reel-strip ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* tablet prototype is too cramped on a phone — the "Open in new tab" link stays */
   .embed--app { display: none; }
   /* the breadcrumb ("Home / …") already leads back, so the pinned "Back home" steps aside
      instead of sitting on top of it; the soft bar only has to clear the nav */
   .agenda { display: none; }
-  .art { padding-top: 64px; }
+  .art { padding-top: var(--nav-clear); }
   .article::before { height: 60px; }
   .crumb a { display: inline-block; padding: 6px 0; }
 
@@ -550,11 +552,12 @@ h1, h2 { margin: 0; font-weight: 400; }
   .navwrap { top: max(10px, env(safe-area-inset-top)); }
   .seg { --w: min(100px, calc((100vw - 40px) / 3)); }
   .seg__item { padding: 9px 0; }
+  :root { --nav-clear: 116px; }
   .sub { max-width: calc(100vw - 24px); overflow-x: auto; scrollbar-width: none; }
   .sub::-webkit-scrollbar { display: none; }
   .sub__item { padding: 9px 9px; }
 
-  .intro { padding-top: 84px; }
+  .intro { padding-top: var(--nav-clear); }
   .intro__head { font-size: 24px; line-height: 1.02; }
   .intro__at { margin-top: 24px; white-space: normal; }
   .intro__at p { line-height: 1.7; }
